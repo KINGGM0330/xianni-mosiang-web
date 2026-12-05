@@ -64,6 +64,7 @@ if errorlevel 1 (
 
 echo.
 echo [完成] 已成功推送至 GitHub！Cloudflare Pages 約 30~60 秒自動部署完成。
+echo (網址：https://ms.kinggm168.com/)
 
 :end
 echo.
