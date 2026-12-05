@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/mohun.css?v=4416dc32">
+  <link rel="stylesheet" href="assets/mohun.css?v=9222919d">
 </head>
 <body>
 
@@ -326,8 +326,8 @@
 
       news.slice(0, 8).forEach(function (it, idx) {
         var tr = document.createElement("tr");
-        tr.innerHTML = '<td class="news-date">' + it[0] + '</td><td><span class="news-cat">' + it[1] +
-          '</span><button type="button" class="news-btn-link" data-idx="' + idx + '">' + it[2] + "</button></td>";
+        tr.innerHTML = '<td class="news-date">' + it[0] + '</td><td><div class="news-cell-row"><span class="news-cat">' + it[1] +
+          '</span><button type="button" class="news-btn-link" data-idx="' + idx + '">' + it[2] + "</button></div></td>";
         newsTbody.appendChild(tr);
       });
       newsTbody.addEventListener("click", function (e) {
