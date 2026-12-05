@@ -1,0 +1,9 @@
+# Cloudflare Pages 快取規則（仙逆墨香官網）
+# HTML / JS / CSS 每次跟伺服器確認（must-revalidate），改公告後玩家免按 Ctrl+F5 立刻看到新版；
+# 圖片快取 1 天省流量。
+
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/img/*
+  Cache-Control: public, max-age=86400

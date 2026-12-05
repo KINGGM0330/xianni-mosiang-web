@@ -1,0 +1,24 @@
+========================================================
+ 仙逆墨香官網 — 獨立發布／一鍵更新 小抄（與天堂服分開）
+========================================================
+
+【首次上線（只要做一次，約 3 分鐘）】
+1. 登入 GitHub（帳號 KINGGM0330）→ 點右上「+」→ New repository
+   - Repository name 填：xianni-mosiang-web（與天堂服的 xianni-web 完全分開！）
+   - 保持 Public 或 Private 皆可，不要勾選 Add README → 點 Create repository
+2. 回到本資料夾，雙擊「更新官網.bat」
+   - 會自動初始化、破快取、檢查語法與缺圖，並推送到 xianni-mosiang-web
+3. 登入 Cloudflare（cloudflare.com）→ Workers & Pages → Create → Pages → Connect to Git
+   - 選擇剛剛建立的倉庫：KINGGM0330/xianni-mosiang-web
+   - Framework preset 選：None
+   - Build command：留空
+   - Build output directory：填 /
+   - 點 Save and Deploy，等約 1 分鐘即可取得專屬網址（也可綁自己的墨香子網域）
+
+【以後每次更新官網（約 15 秒）】
+- 改公告／跑馬燈／下載網址／Discord → 編輯 assets\news.js
+- 改特色輪播／倍率 → 編輯 assets\features.js
+- 改職業／強化／副本／世界王／問答 → 編輯 assets\guides.js
+- 改完存檔 → 雙擊「更新官網.bat」→ 自動破快取並推送 → Cloudflare 約 30 秒生效！
+  （本資料夾已內建 _headers 與 _cachebust.py，玩家不用按 Ctrl+F5 就會看到最新公告）
+========================================================

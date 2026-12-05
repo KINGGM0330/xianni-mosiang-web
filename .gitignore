@@ -1,0 +1,6 @@
+_備份/
+*.bak_*
+*.tmp
+__pycache__/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>仙逆墨香 ‧ 官方網站</title>
+  <meta name="description" content="仙逆墨香（新墨香 MOSIANG）官方網站：裝備與商城全面對齊官方、創角送 100 萬元寶、經驗 100 倍、階級強化 +30、無盡之塔百層、三大世界王 30 寶物箱與三大王套。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="assets/mohun.css?v=4416dc32">
+</head>
+<body>
+
+  <!-- ===== 頂部導覽列（比照 mh.cibmall.net：單一語意導覽樹 + Popover 折疊 + 右側全高遊戲下載大鈕） ===== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner" id="header-inner">
+      <a class="site-brand" href="#top">
+        <img src="assets/img/logo-badge.jpg" alt="" width="40" height="40">
+        <span class="site-brand-text">
+          <strong>仙逆墨香</strong>
+          <small>MOSIANG ONLINE</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主導覽">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <span aria-hidden="true">☰</span>
+          <span>選單</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#top" aria-current="page">官網主頁</a></li>
+          <li><a href="#news">遊戲新聞</a></li>
+          <li><a href="#carousel">遊戲資訊</a></li>
+          <li><a href="#guides">仙逆特色</a></li>
+          <li><a href="#world">江湖山河</a></li>
+          <li><a href="#community">客服社群</a></li>
+        </ul>
+      </nav>
+
+      <a class="header-dl" id="nav-dl" href="https://reurl.cc/yWprYa" target="_blank" rel="noopener">遊戲下載</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===== 首屏巨幅視覺（LCP 主圖 fetchpriority="high"） ===== -->
+    <section class="masthead" aria-label="仙逆墨香主視覺">
+      <div class="masthead-media">
+        <img
+          src="assets/img/hero-banner.jpg"
+          alt="新墨香 MOSIANG 仙逆墨香"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        >
+      </div>
+      <div class="masthead-bar">
+        <div class="container">
+          <div class="masthead-cta">
+            <span class="status-seal" id="hero-badge">測試開放中</span>
+            <a class="btn-cib-red" id="hero-dl" href="https://reurl.cc/yWprYa" target="_blank" rel="noopener">遊戲下載 ‧ 自動更新</a>
+            <a class="btn-cib-gold" id="hero-dc" href="https://discord.gg/ZD73Tu4MFg" target="_blank" rel="noopener">加入官方 Discord</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="rates-strip">
+        <div class="container">
+          <div class="rates-grid" id="rates-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 區塊 1：遊戲新聞 + 注意事項跑馬燈 + 右側暗黑武俠立繪（完全還原 mh.cibmall.net） ===== -->
+    <section class="sec-news" id="news">
+      <div class="container">
+        <h2 class="sec-title">遊戲<span>新聞</span></h2>
+        <div class="news-layout">
+          <div>
+            <div class="important-bar" role="region" aria-label="注意事項">
+              <em>注意事項</em>
+              <div class="important-track">
+                <div class="important-scroll" id="marquee-text">載入最新公告中…</div>
+              </div>
+            </div>
+
+            <div class="home-news">
+              <table>
+                <tbody id="news-tbody"></tbody>
+              </table>
+              <div class="home-news-foot">
+                <span style="font-size:13px;color:var(--text-dim)">點擊標題即可閱讀完整公告</span>
+                <button type="button" class="btn-more-red" id="btn-all-news">全部新聞</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-char-wrap">
+            <img src="assets/img/bg-char.jpg" alt="仙逆墨香武俠劍客" width="768" height="1024" loading="lazy">
+            <div class="hero-char-caption">裝備全面官方化 ‧ 1 級可穿 ‧ 創角送 100 萬元寶</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 區塊 2：遊戲資訊大輪播（完全還原 mh.cibmall.net .home-game） ===== -->
+    <section class="sec-carousel" id="carousel">
+      <div class="container">
+        <h2 class="sec-title">遊戲<span>資訊</span></h2>
+        <p class="sec-sub">保留當年墨香的打擊手感，把最繁瑣的練功交給內建系統，把時間留給打王、副本與江湖兄弟。</p>
+
+        <div class="cib-carousel" role="region" aria-roledescription="carousel" aria-label="仙逆墨香核心特色輪播">
+          <div class="carousel-stage" id="carousel-stage"></div>
+          <button type="button" class="carousel-nav-btn carousel-prev" id="carousel-prev" aria-label="上一張">‹</button>
+          <button type="button" class="carousel-nav-btn carousel-next" id="carousel-next" aria-label="下一張">›</button>
+          <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 區塊 3：仙逆特色與遊戲百科（金框深紅標頭 + 無障礙 Tabs） ===== -->
+    <section class="sec-guides" id="guides">
+      <div class="container">
+        <h2 class="sec-title">仙逆<span>特色</span></h2>
+        <p class="sec-sub">所有設定皆與目前正服同步，切換分頁即可瀏覽六大職業、裝備強化、世界王 30 寶箱與新手問答。</p>
+
+        <div class="tabs-bar" focusgroup="tablist nomemory" role="tablist" aria-label="遊戲指南分類" id="guide-tablist">
+          <button type="button" role="tab" id="tab-features" aria-selected="true" focusgroupstart>核心特色</button>
+          <button type="button" role="tab" id="tab-classes" aria-selected="false">六大職業</button>
+          <button type="button" role="tab" id="tab-gear" aria-selected="false">裝備強化</button>
+          <button type="button" role="tab" id="tab-dungeons" aria-selected="false">世界王與副本</button>
+          <button type="button" role="tab" id="tab-faq" aria-selected="false">新手問答</button>
+        </div>
+
+        <div class="tab-panels" id="guide-panels">
+          <div role="tabpanel" aria-labelledby="tab-features" tabindex="0">
+            <div class="panel-inner" id="panel-features"></div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-classes" hidden="until-found">
+            <div class="panel-inner" id="panel-classes"></div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-gear" hidden="until-found">
+            <div class="panel-inner" id="panel-gear"></div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-dungeons" hidden="until-found">
+            <div class="panel-inner" id="panel-dungeons"></div>
+          </div>
+          <div role="tabpanel" aria-labelledby="tab-faq" hidden="until-found">
+            <div class="panel-inner" id="panel-faq"></div>
+          </div>
+        </div>
+
+        <div class="title-strip" id="title-strip">
+          <strong>官方商城稱號實裝：</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 區塊 4：江湖山河（或影片） + 關注我們（完全比照 mh.cibmall.net 8:4 雙欄） ===== -->
+    <section class="sec-media" id="world">
+      <div class="container">
+        <div class="media-grid">
+          <div>
+            <h2 class="sec-title" id="media-heading">江湖<span>山河</span></h2>
+            <p class="sec-sub">精選 41 張開服地圖（5 主城＋28 野外＋專屬秘境副本），按 W 大地圖即可直飛或自動尋路。</p>
+            <div id="media-slot"></div>
+          </div>
+
+          <div id="community">
+            <h2 class="sec-title">關注<span>我們</span></h2>
+            <p class="sec-sub">即時更新公告、活動通知與線上客服。</p>
+            <div class="community-box">
+              <div class="community-inner">
+                <div class="dc-card">
+                  <h3>仙逆墨香官方 Discord</h3>
+                  <p>領取最新主程式、組隊打世界王、回報建議或領取開服福利，通通在這裡！</p>
+                  <a class="btn-discord" id="side-dc" href="https://discord.gg/ZD73Tu4MFg" target="_blank" rel="noopener">立即加入 Discord 社群</a>
+                </div>
+
+                <div>
+                  <h4 style="color:var(--gold);margin-block-end:8px;font-size:15px">遊戲內常用快捷鍵</h4>
+                  <div class="quick-keys">
+                    <div class="quick-key"><span>自動狩獵</span><kbd>Alt + X</kbd></div>
+                    <div class="quick-key"><span>大地圖直飛</span><kbd>W</kbd></div>
+                    <div class="quick-key"><span>魔石保管箱</span><kbd>T</kbd></div>
+                    <div class="quick-key"><span>靈魂石系統</span><kbd>R</kbd></div>
+                    <div class="quick-key"><span>四聖獸寶珠</span><kbd>O</kbd></div>
+                    <div class="quick-key"><span>自動吃符</span><kbd>背包 L 頁</kbd></div>
+                  </div>
+                </div>
+
+                <a class="btn-cib-red" id="side-dl" href="https://reurl.cc/yWprYa" target="_blank" rel="noopener" style="width:100%;font-size:16px;padding:11px 16px">下載主程式（自動更新）</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 頁尾 ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <h4>仙逆墨香 ‧ MOSIANG ONLINE</h4>
+          <p id="footer-hours">每日全天候線上監控 ‧ 客服與回報請加入官方 Discord</p>
+          <p style="margin-block-start:8px">本伺服器僅供武俠同好研究與體驗交流，無商業用途亦無強制消費。</p>
+        </div>
+        <div>
+          <h4>快速導覽</h4>
+          <ul class="footer-links">
+            <li><a href="#news">遊戲新聞與更新公告</a></li>
+            <li><a href="#carousel">遊戲資訊大輪播</a></li>
+            <li><a href="#guides">仙逆特色與遊戲百科</a></li>
+            <li><a href="#world">精選江湖地圖</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>玩家服務</h4>
+          <ul class="footer-links">
+            <li><a id="foot-dl" href="https://reurl.cc/yWprYa" target="_blank" rel="noopener">主程式整合包下載</a></li>
+            <li><a id="foot-dc" href="https://discord.gg/ZD73Tu4MFg" target="_blank" rel="noopener">官方 Discord 客服中心</a></li>
+            <li><span>榮耀塔：每日 12:30 / 20:30 開戰</span></li>
+            <li><span>世界王：巨陵神・蚩牛・赤龍王 每 6 小時重生</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Copyright © 2026 仙逆墨香. All rights reserved.</span>
+        <span>採用 Cloudflare Pages 全球加速部署</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== 原生 <dialog> 公告彈窗（Modern Web Guidance: dialog） ===== -->
+  <dialog class="cib-dialog" id="news-dialog" closedby="any" aria-labelledby="dlg-title">
+    <div class="dlg-head">
+      <h1 id="dlg-title">公告內容</h1>
+      <form method="dialog">
+        <button class="dlg-close" value="close" aria-label="關閉公告">✕</button>
+      </form>
+    </div>
+    <div class="dlg-body" id="dlg-body"></div>
+  </dialog>
+
+  <!-- 模組化資料檔（更新官網.bat 會自動把 ?v= 改為檔案 MD5 前 8 碼破快取） -->
+  <script src="assets/news.js?v=35130a5f"></script>
+  <script src="assets/features.js?v=6053bad6"></script>
+  <script src="assets/guides.js?v=d6759b17"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 條件偵測載入 Popover Polyfill（僅舊版瀏覽器缺少原生 popover 時載入）
+      if (!Object.prototype.hasOwnProperty.call(HTMLElement.prototype, "popover")) {
+        var ps = document.createElement("script");
+        ps.src = "https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js";
+        document.head.appendChild(ps);
+      }
+
+      var site = window.MOSIANG_SITE || {};
+      var news = window.MOSIANG_NEWS || [];
+      var rates = window.MOSIANG_RATES || [];
+      var slides = window.MOSIANG_CAROUSEL || [];
+      var maps = window.MOSIANG_MAPS || [];
+      var titles = window.MOSIANG_TITLES || [];
+      var guides = window.MOSIANG_GUIDES || {};
+
+      // 套用站點連結與跑馬燈
+      ["nav-dl", "hero-dl", "side-dl", "foot-dl"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && site.downloadUrl) el.href = site.downloadUrl;
+      });
+      ["hero-dc", "side-dc", "foot-dc"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && site.discordUrl) el.href = site.discordUrl;
+      });
+      if (site.statusBadge) document.getElementById("hero-badge").textContent = site.statusBadge;
+      if (site.marquee) document.getElementById("marquee-text").textContent = site.marquee;
+      if (site.serviceHours) document.getElementById("footer-hours").textContent = site.serviceHours;
+
+      // 1. 渲染倍率條
+      var ratesGrid = document.getElementById("rates-grid");
+      ratesGrid.innerHTML = rates.map(function (r) {
+        return '<div class="rate-cell"><div class="rate-num">' + r.num +
+          (r.unit ? "<small>" + r.unit + "</small>" : "") +
+          '</div><div class="rate-label">' + r.label + "</div></div>";
+      }).join("");
+
+      // 2. 渲染新聞表與原生 <dialog> 詳情
+      var newsTbody = document.getElementById("news-tbody");
+      var dialog = document.getElementById("news-dialog");
+      var dlgTitle = document.getElementById("dlg-title");
+      var dlgBody = document.getElementById("dlg-body");
+
+      function openNewsItem(item) {
+        dlgTitle.textContent = item[2];
+        dlgBody.innerHTML = '<div class="dlg-meta">發布日期：' + item[0] + "　｜　分類：" + item[1] + "</div>" + item[3];
+        dialog.showModal();
+      }
+
+      function openAllNews() {
+        dlgTitle.textContent = "全部遊戲新聞與更新公告";
+        dlgBody.innerHTML = news.map(function (it, idx) {
+          return '<div style="padding:10px 0;border-bottom:1px solid rgba(198,168,108,0.18)">' +
+            '<span style="color:var(--gold);margin-right:10px">' + it[0] + '</span>' +
+            '<span class="news-cat">' + it[1] + '</span>' +
+            '<button type="button" class="news-btn-link" data-all-idx="' + idx + '">' + it[2] + "</button></div>";
+        }).join("");
+        dlgBody.querySelectorAll("[data-all-idx]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openNewsItem(news[Number(btn.getAttribute("data-all-idx"))]);
+          });
+        });
+        dialog.showModal();
+      }
+
+      news.slice(0, 8).forEach(function (it, idx) {
+        var tr = document.createElement("tr");
+        tr.innerHTML = '<td class="news-date">' + it[0] + '</td><td><span class="news-cat">' + it[1] +
+          '</span><button type="button" class="news-btn-link" data-idx="' + idx + '">' + it[2] + "</button></td>";
+        newsTbody.appendChild(tr);
+      });
+      newsTbody.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-idx]");
+        if (btn) openNewsItem(news[Number(btn.getAttribute("data-idx"))]);
+      });
+      document.getElementById("btn-all-news").addEventListener("click", openAllNews);
+
+      // dialog closedby="any" 降級（Safari 尚不支援 closedby 時提供精準座標點外關閉）
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        var isOutside = function (e, d) {
+          var r = d.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        var pressedOut = false;
+        dialog.addEventListener("pointerdown", function (e) { pressedOut = isOutside(e, dialog); });
+        dialog.addEventListener("pointerup", function (e) { if (pressedOut && isOutside(e, dialog)) dialog.close(); });
+      }
+      dialog.addEventListener("close", function () { dialog.returnValue = ""; });
+
+      // 3. 渲染遊戲資訊大輪播（首張正常載入，其餘隱藏幻燈片使用 fetchpriority="low" + loading="lazy"）
+      var stage = document.getElementById("carousel-stage");
+      var dotsWrap = document.getElementById("carousel-dots");
+      var curSlide = 0;
+      var slideTimer = null;
+
+      stage.innerHTML = slides.map(function (s, i) {
+        var lazyAttrs = i === 0 ? "" : ' fetchpriority="low" loading="lazy"';
+        return '<article class="carousel-slide' + (i === 0 ? " is-active" : "") + '">' +
+          '<img src="' + s.img + '" alt="' + s.title + '"' + lazyAttrs + ">" +
+          '<div class="carousel-overlay"><span class="carousel-tag">' + s.tag + "</span>" +
+          "<h3>" + s.title + "</h3><p>" + s.desc + "</p></div></article>";
+      }).join("");
+
+      dotsWrap.innerHTML = slides.map(function (s, i) {
+        return '<button type="button" aria-label="切換至第 ' + (i + 1) + ' 張：' + s.title + '" aria-pressed="' + (i === 0 ? "true" : "false") + '" data-slide="' + i + '"></button>';
+      }).join("");
+
+      var slideEls = stage.querySelectorAll(".carousel-slide");
+      var dotEls = dotsWrap.querySelectorAll("button");
+
+      function goSlide(n) {
+        curSlide = (n + slideEls.length) % slideEls.length;
+        slideEls.forEach(function (el, i) { el.classList.toggle("is-active", i === curSlide); });
+        dotEls.forEach(function (el, i) { el.setAttribute("aria-pressed", i === curSlide ? "true" : "false"); });
+      }
+      function restartTimer() {
+        if (slideTimer) clearInterval(slideTimer);
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          slideTimer = setInterval(function () { goSlide(curSlide + 1); }, 5000);
+        }
+      }
+      document.getElementById("carousel-prev").addEventListener("click", function () { goSlide(curSlide - 1); restartTimer(); });
+      document.getElementById("carousel-next").addEventListener("click", function () { goSlide(curSlide + 1); restartTimer(); });
+      dotsWrap.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-slide]");
+        if (b) { goSlide(Number(b.getAttribute("data-slide"))); restartTimer(); }
+      });
+      restartTimer();
+
+      // 4. 渲染五大攻略分頁內容
+      document.getElementById("panel-features").innerHTML = '<div class="guide-grid">' +
+        (guides.features || []).map(function (f) {
+          var iconsHtml = f.icons ? '<div class="icon-row">' + f.icons.map(function (ic) {
+            return '<div class="icon-chip"><img src="' + ic.img + '" alt="' + ic.name + '" width="44" height="44" loading="lazy"><span>' + ic.name + "</span></div>";
+          }).join("") + "</div>" : "";
+          return '<article class="guide-box"><div class="guide-box-inner"><div class="title-label"><h3>' + f.title + '</h3></div>' +
+            '<div class="guide-body"><img class="guide-shot" src="' + f.img + '" alt="' + f.title + '" loading="lazy">' + iconsHtml +
+            '<ul class="guide-list">' + f.bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("") + "</ul></div></div></article>";
+        }).join("") + "</div>";
+
+      var cls = guides.classes || { note: "", list: [] };
+      document.getElementById("panel-classes").innerHTML =
+        '<p style="color:var(--gold-bright);margin-block-end:16px">' + cls.note + '</p><div class="class-grid">' +
+        cls.list.map(function (c) {
+          return '<article class="class-card"><div class="class-card-in"><div class="class-head"><strong>' + c.name + '</strong><span>' + c.weapon + '</span></div><p>' + c.desc + "</p></div></article>";
+        }).join("") + "</div>";
+
+      document.getElementById("panel-gear").innerHTML = '<div class="guide-grid">' +
+        (guides.gear || []).map(function (g) {
+          var iconsHtml = g.icons ? '<div class="icon-row">' + g.icons.map(function (ic) {
+            return '<div class="icon-chip"><img src="' + ic.img + '" alt="' + ic.name + '" width="44" height="44" loading="lazy"><span>' + ic.name + "</span></div>";
+          }).join("") + "</div>" : "";
+          var ladHtml = g.ladder ? '<div class="ladder">' + g.ladder.map(function (lv, i) {
+            return '<b class="g' + i + '">' + lv + "</b>" + (i < g.ladder.length - 1 ? "<span>→</span>" : "");
+          }).join("") + "</div>" : "";
+          return '<article class="guide-box"><div class="guide-box-inner"><div class="title-label"><h3>' + g.title + '</h3></div>' +
+            '<div class="guide-body">' + iconsHtml + ladHtml +
+            '<ul class="guide-list">' + g.bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("") + "</ul></div></div></article>";
+        }).join("") + "</div>";
+
+      var dg = guides.dungeons || { bosses: [], events: [] };
+      document.getElementById("panel-dungeons").innerHTML =
+        '<div class="boss-banner"><div class="boss-img-box"><img src="assets/img/world-boss.jpg" alt="三大世界王" loading="lazy"></div>' +
+        '<div class="guide-box"><div class="guide-box-inner"><div class="title-label"><h3>三大世界王 ‧ 30 寶物箱與王套</h3></div><div class="guide-body">' +
+        dg.bosses.map(function (b) {
+          return '<div class="boss-item"><h4>' + b.name + "</h4><small>" + b.tag + "</small><p>" + b.reward + "</p></div>";
+        }).join("") + '</div></div></div></div>' +
+        '<div class="guide-grid cols-2">' +
+        dg.events.map(function (ev) {
+          return '<article class="guide-box"><div class="guide-box-inner"><div class="title-label"><h3>' + ev.name + '</h3></div>' +
+            '<div class="guide-body"><div style="color:var(--gold-bright);font-weight:700">' + ev.time + '</div>' +
+            '<div style="font-size:12.5px;color:#ff9494">' + ev.tag + '</div><p style="font-size:14.5px;color:#dcd4c7">' + ev.desc + "</p></div></div></article>";
+        }).join("") + "</div>";
+
+      document.getElementById("panel-faq").innerHTML = '<div class="faq-list">' +
+        (guides.faq || []).map(function (f, i) {
+          return "<details" + (i === 0 ? " open" : "") + "><summary>" + f.q + '</summary><div class="faq-ans">' + f.a + "</div></details>";
+        }).join("") + "</div>";
+
+      // 稱號展示
+      var titleStrip = document.getElementById("title-strip");
+      titles.forEach(function (t) {
+        var img = document.createElement("img");
+        img.src = t.img;
+        img.alt = t.name;
+        img.title = t.name;
+        img.loading = "lazy";
+        titleStrip.appendChild(img);
+      });
+
+      // 5. 江湖山河畫廊（或 YouTube 影片）
+      var mediaSlot = document.getElementById("media-slot");
+      if (site.youtubeId) {
+        document.getElementById("media-heading").innerHTML = "觀看<span>視頻</span>";
+        mediaSlot.innerHTML = '<div class="yt-box"><iframe src="https://www.youtube.com/embed/' + site.youtubeId + '" title="仙逆墨香官方影片" allowfullscreen loading="lazy"></iframe></div>';
+      } else {
+        mediaSlot.innerHTML = '<div class="maps-gallery">' + maps.map(function (m) {
+          return '<figure class="map-tile"><img src="' + m.img + '" alt="' + m.name + '" width="800" height="343" loading="lazy">' +
+            "<figcaption><strong>" + m.name + "</strong><span>" + m.sub + "</span></figcaption></figure>";
+        }).join("") + "</div>";
+      }
+
+      // 6. Tabs 互動（支援 selection-follows-focus、鍵盤左右鍵、beforematch 頁面內搜尋自動切換）
+      var tablist = document.getElementById("guide-tablist");
+      var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('#guide-panels > [role="tabpanel"]'));
+
+      function selectTab(idx, focusTab) {
+        tabs.forEach(function (t, i) {
+          var on = i === idx;
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.toggleAttribute("focusgroupstart", on);
+          t.tabIndex = on ? 0 : -1;
+          panels[i].hidden = on ? false : "until-found";
+          if (on) panels[i].setAttribute("tabindex", "0");
+          else panels[i].removeAttribute("tabindex");
+        });
+        tabs[idx].scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
+        if (focusTab) tabs[idx].focus();
+      }
+      tabs.forEach(function (t, i) {
+        t.tabIndex = i === 0 ? 0 : -1;
+        t.addEventListener("click", function () { selectTab(i, false); });
+        t.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight") { e.preventDefault(); selectTab((i + 1) % tabs.length, true); }
+          else if (e.key === "ArrowLeft") { e.preventDefault(); selectTab((i - 1 + tabs.length) % tabs.length, true); }
+          else if (e.key === "Home") { e.preventDefault(); selectTab(0, true); }
+          else if (e.key === "End") { e.preventDefault(); selectTab(tabs.length - 1, true); }
+        });
+      });
+      panels.forEach(function (p, i) {
+        p.addEventListener("beforematch", function () { selectTab(i, false); });
+      });
+
+      // 7. Responsive Navbar（Modern Web Guidance: ResizeObserver 動態切換 inline 與 popover，無硬編斷點）
+      var header = document.getElementById("site-header");
+      var inner = document.getElementById("header-inner");
+      var menu = document.getElementById("site-menu");
+      var lastCollapsedW = 0;
+
+      function updateNavLayout(force) {
+        var w = header.clientWidth;
+        var isWide = header.classList.contains("is-wide");
+        if (!force && !isWide && w <= lastCollapsedW) return;
+
+        var wasOpen = false;
+        try { wasOpen = menu.matches(":popover-open"); } catch (e) {}
+
+        header.classList.add("is-measuring", "is-wide");
+        menu.removeAttribute("popover");
+        var fits = inner.scrollWidth <= inner.clientWidth + 1;
+
+        if (!fits) {
+          header.classList.remove("is-wide");
+          menu.setAttribute("popover", "auto");
+          lastCollapsedW = w;
+          if (wasOpen && typeof menu.showPopover === "function") {
+            try { menu.showPopover(); } catch (e) {}
+          }
+        }
+        requestAnimationFrame(function () { header.classList.remove("is-measuring"); });
+      }
+
+      if (typeof ResizeObserver !== "undefined") {
+        var ro = new ResizeObserver(function () { updateNavLayout(false); });
+        ro.observe(header);
+        ro.observe(menu);
+      }
+      window.addEventListener("load", function () { updateNavLayout(true); });
+      updateNavLayout(true);
+
+      // 窄螢幕點擊導覽連結時自動收起 popover 並更新 aria-current
+      var navLinks = Array.prototype.slice.call(menu.querySelectorAll("a"));
+      navLinks.forEach(function (a) {
+        a.addEventListener("click", function () {
+          navLinks.forEach(function (x) { x.removeAttribute("aria-current"); });
+          a.setAttribute("aria-current", "page");
+          if (menu.hasAttribute("popover") && typeof menu.hidePopover === "function") {
+            try { menu.hidePopover(); } catch (e) {}
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
