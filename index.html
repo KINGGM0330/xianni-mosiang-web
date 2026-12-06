@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/mohun.css?v=5e70dca8">
+  <link rel="stylesheet" href="assets/mohun.css?v=0a3b109d">
 </head>
 <body>
 
@@ -293,7 +293,10 @@
         if (el && site.discordUrl) el.href = site.discordUrl;
       });
       if (site.statusBadge) document.getElementById("hero-badge").textContent = site.statusBadge;
-      if (site.marquee) document.getElementById("marquee-text").textContent = site.marquee;
+      if (site.marquee) {
+        var mTxt = site.marquee + "　　　　" + site.marquee + "　　　　";
+        document.getElementById("marquee-text").textContent = mTxt;
+      }
       if (site.serviceHours) document.getElementById("footer-hours").textContent = site.serviceHours;
 
       // 1. 渲染倍率條

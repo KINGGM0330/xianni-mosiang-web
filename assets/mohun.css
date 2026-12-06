@@ -24,7 +24,7 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  *:not(.important-scroll), *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 
 body {
@@ -452,18 +452,18 @@ p { margin: 0; }
 }
 .important-scroll {
   display: inline-block;
-  padding-inline-start: 100%;
+  padding-inline-start: 0;
   line-height: 38px;
   white-space: nowrap;
   color: #fff3d6;
   font-size: 14px;
   will-change: transform;
-  animation: cib-marquee 30s linear infinite;
+  animation: cib-marquee 28s linear infinite !important;
 }
-.important-track:hover .important-scroll { animation-play-state: paused; }
+.important-track:hover .important-scroll { animation-play-state: paused !important; }
 @keyframes cib-marquee {
   0% { transform: translateX(0); }
-  100% { transform: translateX(-100%); }
+  100% { transform: translateX(-50%); }
 }
 
 .home-news {
