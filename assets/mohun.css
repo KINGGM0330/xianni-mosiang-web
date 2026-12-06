@@ -446,20 +446,23 @@ p { margin: 0; }
 .important-track {
   position: relative;
   flex: 1;
+  min-width: 0;
   overflow: hidden;
   block-size: 38px;
 }
 .important-scroll {
-  position: absolute;
-  inset-block-start: 7px;
+  display: inline-block;
+  padding-inline-start: 100%;
+  line-height: 38px;
   white-space: nowrap;
   color: #fff3d6;
   font-size: 14px;
-  animation: cib-marquee 26s linear infinite;
+  will-change: transform;
+  animation: cib-marquee 30s linear infinite;
 }
 .important-track:hover .important-scroll { animation-play-state: paused; }
 @keyframes cib-marquee {
-  0% { transform: translateX(100%); }
+  0% { transform: translateX(0); }
   100% { transform: translateX(-100%); }
 }
 
