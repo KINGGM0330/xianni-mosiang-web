@@ -11,16 +11,19 @@ if not os.path.exists(IDX):
     print('[FAIL] 找不到 index.html')
     sys.exit(1)
 
-html = open(IDX, encoding='utf-8').read()
+pages = [os.path.join(HERE, p) for p in ('index.html', 'news.html', 'game-guide.html')]
+for pg in pages:
+    if not os.path.exists(pg):
+        errors.append(f'缺頁：{os.path.basename(pg)}')
+        continue
+    html = open(pg, encoding='utf-8').read()
+    for rel in set(re.findall(r'(?:src|href)=["\'](assets/[^"\'?]+)', html)):
+        fp = os.path.join(HERE, rel.replace('/', os.sep))
+        if not os.path.exists(fp):
+            errors.append(f'{os.path.basename(pg)} 缺檔：{rel}')
 
-# 1. 檢查所有本地 assets/ 路徑是否存在
-for rel in set(re.findall(r'(?:src|href)=["\'](assets/[^"\'?]+)', html)):
-    fp = os.path.join(HERE, rel.replace('/', os.sep))
-    if not os.path.exists(fp):
-        errors.append(f'缺檔：{rel}')
-
-# 2. 用 node（若有）驗證全部 assets/*.js 與 index.html 內嵌 script 語法
-js_files = [os.path.join(HERE, 'assets', f) for f in ('news.js', 'features.js', 'guides.js')]
+# 2. 用 node（若有）驗證全部 assets/*.js 與各頁面內嵌 script 語法
+js_files = [os.path.join(HERE, 'assets', f) for f in ('news.js', 'features.js', 'guides.js', 'guide-data.js')]
 for jf in js_files:
     if not os.path.exists(jf):
         errors.append(f'缺少資料檔：{jf}')
@@ -37,13 +40,15 @@ try:
             r = subprocess.run(['node', '--check', jf], capture_output=True, text=True)
             if r.returncode != 0:
                 errors.append(f'JS 語法錯誤 {os.path.basename(jf)}: {r.stderr.strip()}')
-    # 檢查 index.html 內嵌 <script>
-    inline_scripts = re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', html, re.S)
-    for i, sc in enumerate(inline_scripts):
-        if sc.strip():
-            r = subprocess.run(['node', '--check'], input=sc, capture_output=True, text=True)
-            if r.returncode != 0:
-                errors.append(f'index.html inline script #{i+1} 語法錯誤: {r.stderr.strip()}')
+    for pg in pages:
+        if not os.path.exists(pg): continue
+        phtml = open(pg, encoding='utf-8').read()
+        inline_scripts = re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', phtml, re.S)
+        for i, sc in enumerate(inline_scripts):
+            if sc.strip():
+                r = subprocess.run(['node', '--check'], input=sc, capture_output=True, text=True)
+                if r.returncode != 0:
+                    errors.append(f'{os.path.basename(pg)} inline script #{i+1} 語法錯誤: {r.stderr.strip()}')
 except FileNotFoundError:
     print('  [info] 未安裝 node，跳過 JS 語法檢查（僅檢檔案完整度）')
 

@@ -29,13 +29,13 @@ def sync_launcher_news():
         return
     year = datetime.date.today().year
     out_lines = ['# 仙逆墨香 登入器自動同步公告（由 _cachebust.py 從 assets/news.js 產生）']
-    for dt, cat, title in rows[:6]:
+    for idx, (dt, cat, title) in enumerate(rows[:6]):
         if re.match(r'^\d{2}/\d{2}$', dt):
             dt_fmt = f'{year}-{dt.replace("/", "-")}'
         else:
             dt_fmt = dt
         safe_title = title.replace('|', '｜').strip()
-        out_lines.append(f'{dt_fmt}|{cat.strip()}|{safe_title}|https://ms.kinggm168.com/#news')
+        out_lines.append(f'{dt_fmt}|{cat.strip()}|{safe_title}|https://ms.kinggm168.com/news.html?id={idx}')
     content = '\n'.join(out_lines) + '\n'
     prev = open(LAUNCHER_TXT, encoding='utf-8').read() if os.path.exists(LAUNCHER_TXT) else ''
     if content != prev:
@@ -45,33 +45,33 @@ def sync_launcher_news():
         print(f'  [unchanged] launcher_news.txt')
 
 def main():
-    if not os.path.exists(IDX):
-        print('  [skip] 找不到 index.html')
+    html_pages = [os.path.join(HERE, p) for p in ('index.html', 'news.html', 'game-guide.html') if os.path.exists(os.path.join(HERE, p))]
+    if not html_pages:
+        print('  [skip] 找不到 HTML 檔')
         return 0
-    t = open(IDX, encoding='utf-8').read()
-    orig = t
     changed, kept, missing = [], [], []
-
-    def repl(m):
-        prefix, rel, ver, quote = m.group(1), m.group(2), m.group(3), m.group(4)
-        f = os.path.join(HERE, rel.replace('/', os.sep))
-        if not os.path.exists(f):
-            missing.append(rel)
-            return m.group(0)
-        h = hashlib.md5(open(f, 'rb').read()).hexdigest()[:8]
-        if h != ver:
-            changed.append(f'{rel}: {ver} -> {h}')
-        else:
-            kept.append(rel)
-        return f'{prefix}{rel}?v={h}{quote}'
-
-    t = re.sub(r'((?:src|href)=["\'])(assets/[^"\'?]+\.(?:js|css))\?v=([0-9a-fA-F]+)(["\'])', repl, t)
-    if t != orig:
-        open(IDX, 'w', encoding='utf-8', newline='\n').write(t)
+    for pg in html_pages:
+        t = open(pg, encoding='utf-8').read()
+        orig = t
+        def repl(m):
+            prefix, rel, ver, quote = m.group(1), m.group(2), m.group(3), m.group(4)
+            f = os.path.join(HERE, rel.replace('/', os.sep))
+            if not os.path.exists(f):
+                missing.append(rel)
+                return m.group(0)
+            h = hashlib.md5(open(f, 'rb').read()).hexdigest()[:8]
+            if h != ver:
+                changed.append(f'{os.path.basename(pg)} -> {rel}: {ver} -> {h}')
+            else:
+                kept.append(rel)
+            return f'{prefix}{rel}?v={h}{quote}'
+        t = re.sub(r'((?:src|href)=["\'])(assets/[^"\'?]+\.(?:js|css))\?v=([0-9a-fA-F]+)(["\'])', repl, t)
+        if t != orig:
+            open(pg, 'w', encoding='utf-8', newline='\n').write(t)
     for c in changed:
         print('  [updated]', c)
     if kept:
-        print(f'  [unchanged] {len(kept)} file(s)')
+        print(f'  [unchanged] {len(kept)} ref(s)')
     for m in missing:
         print('  [WARN missing]', m)
     sync_launcher_news()

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/mohun.css?v=e0c0ec4a">
+  <link rel="stylesheet" href="assets/mohun.css?v=58b92fee">
 </head>
 <body>
 
@@ -42,12 +42,12 @@
         </button>
 
         <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="#top" aria-current="page">官網主頁</a></li>
-          <li><a href="#news">遊戲新聞</a></li>
-          <li><a href="#carousel">遊戲資訊</a></li>
+          <li><a href="index.html" aria-current="page">官網主頁</a></li>
+          <li><a href="news.html">遊戲新聞</a></li>
+          <li><a href="game-guide.html">遊戲資訊</a></li>
           <li><a href="#guides">仙逆特色</a></li>
           <li><a href="#world">江湖山河</a></li>
-          <li><a href="#community">客服社群</a></li>
+          <li><a href="#community">客服中心</a></li>
         </ul>
       </nav>
 
@@ -103,7 +103,7 @@
               </table>
               <div class="home-news-foot">
                 <span style="font-size:13px;color:var(--text-dim)">點擊標題即可閱讀完整公告</span>
-                <button type="button" class="btn-more-red" id="btn-all-news">全部新聞</button>
+                <a class="btn-more-red" href="news.html" style="text-decoration:none">全部新聞</a>
               </div>
             </div>
           </div>
@@ -127,6 +127,14 @@
           <button type="button" class="carousel-nav-btn carousel-prev" id="carousel-prev" aria-label="上一張">‹</button>
           <button type="button" class="carousel-nav-btn carousel-next" id="carousel-next" aria-label="下一張">›</button>
           <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+
+        <div style="margin-block-start:32px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-block-end:14px">
+            <h3 style="color:var(--gold-bright);font-size:22px;letter-spacing:0.06em">官方遊戲資訊百科（7 大分類 ‧ 90 篇完整攻略）</h3>
+            <a class="btn-more-red" href="game-guide.html" style="text-decoration:none">進入完整遊戲資訊 →</a>
+          </div>
+          <div class="guide-dir-grid" id="home-guide-cats"></div>
         </div>
       </div>
     </section>
@@ -229,9 +237,9 @@
         <div>
           <h4>快速導覽</h4>
           <ul class="footer-links">
-            <li><a href="#news">遊戲新聞與更新公告</a></li>
-            <li><a href="#carousel">遊戲資訊大輪播</a></li>
-            <li><a href="#guides">仙逆特色與遊戲百科</a></li>
+            <li><a href="news.html">遊戲新聞與活動公告</a></li>
+            <li><a href="game-guide.html">遊戲資訊（7 大官方攻略）</a></li>
+            <li><a href="#guides">仙逆特色與系統指南</a></li>
             <li><a href="#world">精選江湖地圖</a></li>
           </ul>
         </div>
@@ -241,7 +249,7 @@
             <li><a id="foot-dl" href="https://reurl.cc/bq6x6M" target="_blank" rel="noopener">主程式整合包下載</a></li>
             <li><a id="foot-dc" href="https://discord.gg/ZD73Tu4MFg" target="_blank" rel="noopener">官方 Discord 客服中心</a></li>
             <li><span>名譽之塔：每週一～週六 21:00 開戰</span></li>
-            <li><span>世界王：巨陵神・蚩牛・赤龍王 死後 6 小時重生</span></li>
+            <li><span>四大世界王：巨陵神・蚩牛・赤龍・佈加薩 死後 6 小時重生</span></li>
           </ul>
         </div>
       </div>
@@ -264,9 +272,10 @@
   </dialog>
 
   <!-- 模組化資料檔（更新官網.bat 會自動把 ?v= 改為檔案 MD5 前 8 碼破快取） -->
-  <script src="assets/news.js?v=4ce8b634"></script>
+  <script src="assets/news.js?v=73600f94"></script>
   <script src="assets/features.js?v=7e3c78f0"></script>
   <script src="assets/guides.js?v=17cd3ee4"></script>
+  <script src="assets/guide-data.js?v=83a6f73b"></script>
 
   <script>
     (function () {
@@ -317,25 +326,13 @@
       var dlgTitle = document.getElementById("dlg-title");
       var dlgBody = document.getElementById("dlg-body");
 
-      function openNewsItem(item) {
+      function openNewsItem(item, idx) {
+        var htmlBody = item.length >= 6 ? item[5] : item[3];
         dlgTitle.textContent = item[2];
-        dlgBody.innerHTML = '<div class="dlg-meta">發布日期：' + item[0] + "　｜　分類：" + item[1] + "</div>" + item[3];
-        dialog.showModal();
-      }
-
-      function openAllNews() {
-        dlgTitle.textContent = "全部遊戲新聞與更新公告";
-        dlgBody.innerHTML = news.map(function (it, idx) {
-          return '<div style="padding:10px 0;border-bottom:1px solid rgba(198,168,108,0.18)">' +
-            '<span style="color:var(--gold);margin-right:10px">' + it[0] + '</span>' +
-            '<span class="news-cat">' + it[1] + '</span>' +
-            '<button type="button" class="news-btn-link" data-all-idx="' + idx + '">' + it[2] + "</button></div>";
-        }).join("");
-        dlgBody.querySelectorAll("[data-all-idx]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            openNewsItem(news[Number(btn.getAttribute("data-all-idx"))]);
-          });
-        });
+        dlgBody.innerHTML =
+          '<div class="dlg-meta">發布日期：' + item[0] + "　｜　分類：" + item[1] +
+          '　｜　<a href="news.html?id=' + idx + '" style="color:var(--gold-bright)">獨立頁面閱讀 ↗</a></div>' +
+          '<div class="article-content">' + htmlBody + "</div>";
         dialog.showModal();
       }
 
@@ -347,9 +344,27 @@
       });
       newsTbody.addEventListener("click", function (e) {
         var btn = e.target.closest("[data-idx]");
-        if (btn) openNewsItem(news[Number(btn.getAttribute("data-idx"))]);
+        if (btn) {
+          var i = Number(btn.getAttribute("data-idx"));
+          openNewsItem(news[i], i);
+        }
       });
-      document.getElementById("btn-all-news").addEventListener("click", openAllNews);
+
+      // 2b. 首頁 7 大官方遊戲資訊快捷總覽卡片
+      var homeGuideWrap = document.getElementById("home-guide-cats");
+      var offGuides = (window.MOSIANG_OFFICIAL_GUIDES && window.MOSIANG_OFFICIAL_GUIDES.categories) || [];
+      if (homeGuideWrap && offGuides.length) {
+        homeGuideWrap.innerHTML = offGuides.map(function (c) {
+          var sampleLinks = c.items.slice(0, 6).map(function (it) {
+            return '<li><a href="game-guide.html?cat=' + c.key + '&id=' + it.id + '">' + it.title + '</a></li>';
+          }).join("");
+          var moreLink = c.items.length > 6
+            ? '<li><a href="game-guide.html?cat=' + c.key + '" style="color:var(--gold-bright);font-weight:700">查看全部 ' + c.items.length + ' 篇 →</a></li>'
+            : "";
+          return '<section class="guide-cat-card"><div class="guide-cat-head"><h3><a href="game-guide.html?cat=' + c.key + '" style="text-decoration:none">' + c.label + '</a></h3><span class="guide-cat-count">' + c.items.length + ' 篇</span></div>' +
+            '<ul class="guide-link-list">' + sampleLinks + moreLink + '</ul></section>';
+        }).join("");
+      }
 
       // dialog closedby="any" 降級（Safari 尚不支援 closedby 時提供精準座標點外關閉）
       if (!("closedBy" in HTMLDialogElement.prototype)) {
