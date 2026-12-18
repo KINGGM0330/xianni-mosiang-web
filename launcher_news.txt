@@ -1,7 +1,7 @@
 # 仙逆墨香 登入器自動同步公告（由 _cachebust.py 從 assets/news.js 產生）
 2026-12-19|活動|聖誕節維護公告|https://ms.kinggm168.com/news.html?id=0
-2026-12-19|公告|開服盛典維護公告|https://ms.kinggm168.com/news.html?id=1
-2026-12-19|活動|新服《仙逆》勁爆活動|https://ms.kinggm168.com/news.html?id=2
-2026-12-19|更新|【全面對齊官方】高清道具武功圖示、暴擊數字、仙逆紅金新版介面與不歸谷 120 佈加薩房上線！|https://ms.kinggm168.com/news.html?id=3
-2026-12-13|公告|【刪檔內測展開】資料庫已完成洗白重置！1 月 1 日盛大正式開服，最新主程式下載即玩！|https://ms.kinggm168.com/news.html?id=4
-2026-12-06|系統|【新手必看】新版介面與快捷鍵總覽：自動狩獵、Ctrl+P 藥箱、背包 O/L、T 魔石、R 靈魂石|https://ms.kinggm168.com/news.html?id=5
+2026-12-19|更新|【全面對齊官方】高清道具武功圖示、暴擊數字、仙逆紅金新版介面與不歸谷 120 佈加薩房上線！|https://ms.kinggm168.com/news.html?id=1
+2026-12-13|公告|【刪檔內測展開】資料庫已完成洗白重置！1 月 1 日盛大正式開服，最新主程式下載即玩！|https://ms.kinggm168.com/news.html?id=2
+2026-12-06|系統|【新手必看】新版介面與快捷鍵總覽：自動狩獵、Ctrl+P 藥箱、背包 O/L、T 魔石、R 靈魂石|https://ms.kinggm168.com/news.html?id=3
+2026-12-06|活動|【名譽之塔】每週一～週六 21:00 開戰（20:55 進場），奪匙晉升 50 層贏原石與聲望！|https://ms.kinggm168.com/news.html?id=4
+2026-12-05|公告|【開服設定】99 級上限・轉生四圍累積 +100、經驗 100 倍・武功與掉寶 200 倍・創角自動送禮包！|https://ms.kinggm168.com/news.html?id=5
